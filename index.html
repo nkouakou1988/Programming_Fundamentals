@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Project</title>
+</head>
+<body>
+    <h1>Final Project</h1>
+    
+    <h2>Lab Problem Statement</h2>
+
+    <blockquote>
+        <p><strong><em>
+        The program will ask the user to enter the customer’s name and the total amount the customer spent today. 
+        If the purchase amount is at least $200, the customer becomes eligible for the 10% discount.
+        The program will also ask whether the customer is a loyal customer. If yes, the customer becomes
+        eligible for the 20% discount. Using nested IF statements, the program will determine whether the 
+        customer qualifies for 10%, 30%, or no discount.
+        </em></strong></p>
+    </blockquote>
+
+    <pre class="pseudocode">
+PROBLEM STATEMENT:
+
+Nouns: Name, Total Amount, Purchase, Loyal Customer, 10%, 20%, 30%
+Verbs: Spend, qualifies
+
+Input:
+  Customer Name 
+  Amount Spent
+  Loyal Customer (yes/no)
+
+Processing:
+  Prompt for customer's name
+  Prompt for total amount the customer spent today
+  Check if total purchase >= $200
+    If yes,Customer becomes eligible for 10%
+  Check if the customer is loyal 
+    If yes, Customer becomes eligible for 20%
+  If amount >= 200 AND loyal,Customer becomes eligible for 30% discount
+  If no conditions, 0% discount
+
+Output:
+  0% discount
+  10% discount
+  20% discount
+  30% discount
+    </pre>
+
+    <h3>3. Solution Algorithm</h3>
+
+<pre class="pseudocode">
+Set repeat to "yes"
+
+WHILE repeat is "yes"
+    Display "Enter customer name"
+    Input name
+
+    Display "Enter amount spent"
+    Input amount
+
+    Display "Is the customer loyal? (yes/no)"
+    Input loyal
+
+    Set discount to 0
+
+    IF amount >= 200 THEN
+        IF loyal = "yes" THEN
+            discount = 30
+        ELSE
+            discount = 10
+        ENDIF
+    ELSE
+        IF loyal = "yes" THEN
+            discount = 20
+        ELSE
+            discount = 0
+        ENDIF
+    ENDIF
+
+    Display name, amount, and discount
+
+    Display "Do you want to enter another calculation? (yes/no)"
+    Input repeat
+ENDWHILE
+
+
+</pre>
+
+<pre class="pseudocode">
+VARIABLES:
+   name: stores customer's name  
+   amount: stores purchase amount  
+   loyal: stores "yes" or "no"  
+   discount: stores final discount %  
+   repeat: controls the WHILE loop
+  
+
+TEST CASE 1:
+INPUT VALUES:
+   Name: Marcelle
+   Amount: 300
+   Loyal: Yes
+EXPECTED RESULT:
+   30% discount
+ACTUAL RESULT:
+   30% discount
+
+TEST CASE 2:
+INPUT VALUES:
+   Name: Joyce
+   Amount: 100
+   Loyal: No
+EXPECTED RESULT:
+   0% discount
+ACTUAL RESULT:
+   0% discount
+
+TEST CASE 3:
+INPUT VALUES:
+   Name: Roger
+   Amount: 250
+   Loyal: No
+EXPECTED RESULT:
+   10% discount
+ACTUAL RESULT:
+   10% discount
+
+TEST CASE 4:
+INPUT VALUES:
+   Name: Presley
+   Amount: 150
+   Loyal: Yes
+EXPECTED RESULT:
+   20% discount
+ACTUAL RESULT:
+   20% discount
+</pre>
+
+<hr>
+
+<h2>Program Output</h2>
+<div id="result" style="font-size:18px; color:blue;"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
